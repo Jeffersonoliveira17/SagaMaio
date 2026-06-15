@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel Google Ads — SAGA 0km — Maio 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,div,span,p,h1,h2,h3,h4,button,table,thead,tbody,tr,th,td,nav,header,section{font-family:Helvetica,'Helvetica Neue',Arial,sans-serif}
+.d{background:#0A0A0A;color:#F0EDE8;min-height:100vh}
+/* HEADER */
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:.85rem 2rem;border-bottom:.5px solid rgba(255,255,255,.1);background:#0A0A0A;position:sticky;top:0;z-index:100}
+.hdr-left{display:flex;align-items:center;gap:.85rem}
+.saga-logo{width:42px;height:42px;border-radius:8px;flex-shrink:0}
+.hdr-brand{font-size:11px;color:#666;letter-spacing:.05em;margin-bottom:2px}
+.hdr-title{font-size:14px;font-weight:500;color:#F0EDE8}
+.hdr-right{display:flex;gap:1.5rem;align-items:center}
+.hml{font-size:10px;color:#555;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.hmv{font-size:13px;font-weight:500;color:#F0EDE8}
+.pdf-btn{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#0A0A0A;background:#E8612A;border:none;border-radius:6px;padding:.45rem 1.1rem;cursor:pointer;white-space:nowrap}
+.pdf-btn:hover{background:#d55520}
+/* HERO */
+.hero{padding:2.5rem 2rem 2rem}
+.hero-ey{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#E8612A;margin-bottom:.75rem}
+.hero-t{font-size:38px;font-weight:700;color:#F0EDE8;line-height:1.05;margin-bottom:.85rem}
+.hero-t span{color:#E8612A}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.hero-sub{font-size:14px;color:#777;max-width:520px;line-height:1.6}
+.period-pill{display:flex;align-items:center;gap:6px;font-size:11px;color:#888;border:.5px solid rgba(255,255,255,.15);border-radius:99px;padding:.4rem 1rem;white-space:nowrap}
+.period-dot{width:6px;height:6px;background:#E8612A;border-radius:50%;flex-shrink:0}
+/* TABS */
+.tabs-bar{display:flex;align-items:center;padding:0 2rem;border-bottom:.5px solid rgba(255,255,255,.1);overflow-x:auto;background:#0A0A0A;position:sticky;top:73px;z-index:99}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tb{display:flex;align-items:center;gap:.35rem;padding:.72rem 0;margin-right:1.75rem;font-size:12px;color:#555;cursor:pointer;border:none;background:none;border-bottom:1.5px solid transparent;white-space:nowrap;flex-shrink:0;transition:color .15s}
+.tn{font-size:10px;color:#444;margin-right:2px}
+.tb.active{color:#F0EDE8;border-bottom-color:#E8612A}
+.tb.active .tn{color:#888}
+.tb:hover:not(.active){color:#999}
+/* CONTENT */
+.content{padding:2rem}
+.sec{display:none}
+.sec.active{display:block}
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.07);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+.kc{background:#0F0F0F;padding:1.25rem 1.5rem;display:flex;flex-direction:column;min-height:115px}
+.kt{display:flex;justify-content:space-between;align-items:flex-start;height:24px;flex-shrink:0}
+.kl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#666}
+.kv{display:flex;align-items:baseline;gap:5px;margin:auto 0 .4rem;white-space:nowrap}
+.kcur{font-size:16px;font-weight:600;color:#F0EDE8;line-height:1}
+.knum{font-size:30px;font-weight:700;color:#F0EDE8;line-height:1}
+.ksub{font-size:11px;color:#555}
+.ktag{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500}
+.ktag.up{background:rgba(127,193,66,.15);color:#7FC142}
+.ktag.dn{background:rgba(232,97,42,.15);color:#E8612A}
+.ktag.nt{background:rgba(255,255,255,.07);color:#666}
+/* LAYOUTS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:2rem}
+/* SECTION HEADERS */
+.sh-row{display:flex;align-items:baseline;gap:.75rem;margin-bottom:1.25rem}
+.sh-title{font-size:18px;font-weight:700;color:#F0EDE8}
+.sh-sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#555}
+/* CARDS */
+.card{background:#0F0F0F;border:.5px solid rgba(255,255,255,.08);border-radius:10px;padding:1.25rem}
+.card.warn{border-color:rgba(232,97,42,.4);background:rgba(232,97,42,.04)}
+.card.good{border-color:rgba(127,193,66,.3);background:rgba(127,193,66,.04)}
+.card-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:.5rem}
+.card-label.or{color:#E8612A}
+.card-label.gr{color:#7FC142}
+.card-label.te{color:#40C8D0}
+.card-label.pu{color:#A080F0}
+.card-body{font-size:12px;color:#888;line-height:1.65}
+.card-body strong{color:#F0EDE8;font-weight:600}
+/* TABLES */
+.tw{overflow-x:auto}
+.mt{width:100%;border-collapse:collapse;font-size:12px}
+.mt th{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#555;padding:.55rem .75rem;border-bottom:.5px solid rgba(255,255,255,.08);font-weight:500;text-align:left;white-space:nowrap}
+.mt th:not(:first-child){text-align:right}
+.mt td{padding:.8rem .75rem;border-bottom:.5px solid rgba(255,255,255,.05);color:#F0EDE8;vertical-align:middle}
+.mt td:not(:first-child){text-align:right}
+.mt tr.total td{font-weight:600;border-top:.5px solid rgba(255,255,255,.12);border-bottom:none;background:rgba(255,255,255,.02)}
+.cell-name{font-size:13px;font-weight:500;color:#F0EDE8}
+.cell-sub{font-size:10px;color:#444;margin-top:2px}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.bd{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.efic{background:rgba(99,153,34,.15);color:#7FC142}.efic .bd{background:#7FC142}
+.aten{background:rgba(232,97,42,.15);color:#E8612A}.aten .bd{background:#E8612A}
+.crit{background:rgba(220,50,50,.2);color:#F06060}.crit .bd{background:#F06060}
+/* BARS */
+.bar-row{margin-bottom:.9rem}
+.bar-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.35rem}
+.bar-name{font-size:11px;color:#666}
+.bar-val{font-size:13px;font-weight:500;color:#F0EDE8}
+.bar-sub{font-size:11px;color:#555;margin-left:.3rem}
+.bar-bg{height:4px;background:rgba(255,255,255,.08);border-radius:2px}
+.bar-fill{height:4px;border-radius:2px}
+/* LEGENDS */
+.leg-row{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.25rem;font-size:12px;color:#888}
+.li{display:flex;align-items:center;gap:.4rem}
+.ld2{width:8px;height:8px;border-radius:50%}
+/* CHANNELS MINI GRID */
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.07);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.chc{background:#0F0F0F;padding:1rem 1.25rem}
+.ch-l{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#555;margin-bottom:.4rem}
+.ch-n{font-size:24px;font-weight:700;line-height:1;margin-bottom:.2rem}
+.ch-s{font-size:11px;color:#555}
+/* BRAND NAV */
+.brnav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.bn{font-size:11px;font-weight:500;padding:.35rem .9rem;border-radius:99px;border:.5px solid rgba(255,255,255,.15);background:transparent;color:#777;cursor:pointer;transition:all .15s}
+.bn.active{background:#E8612A;border-color:#E8612A;color:#fff}
+.bn:hover:not(.active){color:#ccc;border-color:rgba(255,255,255,.3)}
+.bpanel{display:none}
+.bpanel.active{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+/* BRAND KPI ROW */
+.bkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.07);border-radius:8px;overflow:hidden;margin-bottom:1.25rem}
+.bkc{background:#0F0F0F;padding:.9rem 1rem}
+.bkl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#555;margin-bottom:.35rem}
+.bkv{font-size:22px;font-weight:700;line-height:1}
+/* REGIONAL LIST */
+.rlist{background:#0F0F0F;border:.5px solid rgba(255,255,255,.08);border-radius:10px;padding:1.1rem}
+.rlt{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#555;margin-bottom:.85rem}
+.rlr{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:.5px solid rgba(255,255,255,.05);font-size:12px}
+.rlr:last-child{border-bottom:none}
+.rlc{color:#F0EDE8}
+/* INSIGHT ITEMS */
+.ilist{display:flex;flex-direction:column;gap:.75rem}
+.ili{display:flex;gap:.85rem;align-items:flex-start;padding:1rem;background:#0F0F0F;border:.5px solid rgba(255,255,255,.08);border-radius:10px}
+.ilarr{font-size:15px;color:#E8612A;flex-shrink:0;margin-top:1px;font-weight:700}
+.iltxt{font-size:13px;color:#C0BCB6;line-height:1.65}
+.iltxt strong{color:#F0EDE8;font-weight:600}
+/* ACTION LIST */
+.alist{display:flex;flex-direction:column;gap:.85rem}
+.ai{display:flex;gap:1rem;align-items:flex-start}
+.anum{width:28px;height:28px;border-radius:50%;background:#E8612A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.atit{font-size:13px;font-weight:600;color:#F0EDE8;margin-bottom:.3rem}
+.adsc{font-size:12px;color:#888;line-height:1.6}
+/* ALERT BANNER */
+.alert-banner{display:flex;align-items:flex-start;gap:.75rem;background:rgba(232,97,42,.08);border:.5px solid rgba(232,97,42,.3);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1.25rem}
+.alert-title{font-size:12px;font-weight:600;color:#E8612A;margin-bottom:.3rem}
+.alert-body{font-size:12px;color:#888;line-height:1.6}
+/* SUMMARY GRID */
+.sum-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;margin-bottom:2rem}
+.sgc{background:#0F0F0F;padding:.85rem .75rem;text-align:center}
+.sg-lbl{font-size:10px;color:#555;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.35rem}
+.sg-val{font-size:17px;font-weight:700}
+.sg-sub{font-size:10px;color:#555;margin-top:.2rem}
+/* SECTION EYEBROW */
+.sey{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E8612A;margin-bottom:.4rem}
+/* DIVIDER */
+.divider{height:.5px;background:rgba(255,255,255,.06);margin:1.75rem 0}
+/* CANVAS WRAPPER */
+.chart-wrap{position:relative;height:200px;margin-top:.5rem}
+.chart-wrap.tall{height:260px}
+/* PRINT STYLES */
+@media print{
+  @page{margin:1.5cm;size:A4}
+  html,body{background:#fff!important;color:#1a1a1a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .d{background:#fff!important;color:#1a1a1a!important}
+  .hdr{background:#fff!important;border-bottom:2px solid #E8612A!important;position:static!important;padding:.5rem 0 .75rem}
+  .hdr-brand{color:#888!important}
+  .hdr-title{color:#1a1a1a!important}
+  .hmv{color:#1a1a1a!important}
+  .hml{color:#888!important}
+  .pdf-btn{display:none!important}
+  .hero{padding:1.25rem 0 1rem}
+  .hero-ey{color:#E8612A!important}
+  .hero-t{color:#1a1a1a!important;font-size:28px!important}
+  .hero-t span{color:#E8612A!important}
+  .hero-sub{color:#555!important}
+  .period-pill{border-color:#ccc!important;color:#555!important}
+  .tabs-bar{display:none!important}
+  .content{padding:0}
+  .sec{display:block!important;page-break-before:always;padding:1.5rem 0}
+  .sec:first-child{page-break-before:auto}
+  .sec::before{content:attr(data-title);display:block;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E8612A;margin-bottom:.75rem}
+  .kpi-grid,.ch-grid,.bkpis,.sum-grid{background:#eee!important}
+  .kc,.chc,.bkc,.sgc{background:#f7f7f7!important;border:1px solid #e0e0e0!important}
+  .kl,.bkl,.ch-l,.sg-lbl{color:#666!important}
+  .knum,.bkv,.ch-n,.sg-val{color:#1a1a1a!important}
+  .kcur{color:#1a1a1a!important}
+  .ksub,.ch-s,.sg-sub{color:#777!important}
+  .ktag.up{background:#e8f5e0!important;color:#4a8a20!important}
+  .ktag.dn{background:#fde9e0!important;color:#c04010!important}
+  .card{background:#f7f7f7!important;border:1px solid #e0e0e0!important}
+  .card.warn{background:#fff5f0!important;border-color:#E8612A!important}
+  .card.good{background:#f5fff0!important;border-color:#7FC142!important}
+  .card-body{color:#444!important}
+  .card-body strong{color:#1a1a1a!important}
+  .card-label.or{color:#E8612A!important}
+  .card-label.gr{color:#3a7a10!important}
+  .card-label.te{color:#007a80!important}
+  .sh-title{color:#1a1a1a!important}
+  .sh-sub{color:#666!important}
+  .mt th{color:#666!important;border-bottom:1px solid #ddd!important}
+  .mt td{color:#1a1a1a!important;border-bottom:1px solid #f0f0f0!important}
+  .mt tr.total td{background:#f0f0f0!important}
+  .cell-sub{color:#666!important}
+  .bar-name{color:#555!important}
+  .bar-val{color:#1a1a1a!important}
+  .bar-bg{background:#e0e0e0!important}
+  .rlist{background:#f7f7f7!important;border:1px solid #e0e0e0!important}
+  .rlt{color:#666!important}
+  .rlc{color:#1a1a1a!important}
+  .ili{background:#f7f7f7!important;border:1px solid #e0e0e0!important}
+  .iltxt{color:#333!important}
+  .iltxt strong{color:#1a1a1a!important}
+  .bpanel{display:grid!important}
+  .brnav{display:none!important}
+  .bpanel::before{content:attr(data-brand);display:block;grid-column:1/-1;font-size:14px;font-weight:700;color:#1a1a1a;border-bottom:2px solid #E8612A;padding-bottom:.5rem;margin-bottom:1rem}
+  .alert-banner{background:#fff5f0!important;border:1px solid #E8612A!important}
+  .alert-body{color:#444!important}
+  .adsc{color:#555!important}
+  .anum{background:#E8612A!important}
+  .chart-wrap{height:160px!important}
+  .chart-wrap.tall{height:200px!important}
+  .ilarr{color:#E8612A!important}
+  .sey{color:#E8612A!important}
+  .divider{background:#e0e0e0!important}
+  .leg-row{color:#555!important}
+  .bar-fill{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .badge{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .efic{background:#e8f5e0!important;color:#4a8a20!important}
+  .aten{background:#fde9e0!important;color:#c04010!important}
+  .crit{background:#fdd!important;color:#900!important}
+}
+</style>
+</head>
+<body>
+<div class="d">
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-left">
+    <svg class="saga-logo" viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+      <rect width="42" height="42" rx="8" fill="#E8612A"/>
+      <path d="M24.8 8L17.5 19.5H22.5L17.2 34L26.8 19H21.5L24.8 8Z" fill="white"/>
+    </svg>
+    <div>
+      <div class="hdr-brand">GRUPO SAGA · GOOGLE ADS · 0KM</div>
+      <div class="hdr-title">Painel de Análise — Maio 2026</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div><div class="hml">Período</div><div class="hmv">Maio 2026</div></div>
+    <div><div class="hml">Investimento</div><div class="hmv">R$ 175,6K</div></div>
+    <button class="pdf-btn" onclick="exportPDF()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Exportar PDF
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ey">Análise de campanhas · Gestor de tráfego</div>
+  <h1 class="hero-t">Performance <span>Google Ads</span></h1>
+  <div class="hero-row">
+    <p class="hero-sub">Consolidado de 49 contas ativas, com foco em ligação e formulário como canais de conversão válidos. WhatsApp tratado como clique — desconsiderado na análise de qualidade.</p>
+    <div class="period-pill"><span class="period-dot"></span>Dados: Maio 2026</div>
+  </div>
+</section>
+
+<!-- TABS -->
+<nav class="tabs-bar" role="tablist">
+  <button class="tb active" onclick="goTab(0)"><span class="tn">01</span>Visão Geral</button>
+  <button class="tb" onclick="goTab(1)"><span class="tn">02</span>Por Região</button>
+  <button class="tb" onclick="goTab(2)"><span class="tn">03</span>Por Marca</button>
+  <button class="tb" onclick="goTab(3)"><span class="tn">04</span>Canais Válidos</button>
+  <button class="tb" onclick="goTab(4)"><span class="tn">05</span>Insights &amp; Ações</button>
+</nav>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════════════ TAB 1: VISÃO GERAL -->
+<div class="sec active" id="s0" data-title="01 — Visão Geral · Conta Consolidada · Maio 2026">
+  <div class="kpi-grid">
+    <div class="kc">
+      <div class="kt"><span class="kl">Investimento</span><span class="ktag nt">+1,0%</span></div>
+      <div class="kv"><span class="kcur">R$</span><span class="knum">175,6K</span></div>
+      <div class="ksub">49 contas ativas</div>
+    </div>
+    <div class="kc">
+      <div class="kt"><span class="kl">Conversões totais</span><span class="ktag dn">−4,3%</span></div>
+      <div class="kv"><span class="knum">26.492</span></div>
+      <div class="ksub">vs. período anterior</div>
+    </div>
+    <div class="kc">
+      <div class="kt"><span class="kl">Custo / conversão</span><span class="ktag up">−3,9%</span></div>
+      <div class="kv"><span class="kcur">R$</span><span class="knum">6,63</span></div>
+      <div class="ksub">Média ponderada</div>
+    </div>
+    <div class="kc">
+      <div class="kt"><span class="kl">Impressões</span><span class="ktag nt">−4,8%</span></div>
+      <div class="kv"><span class="knum">6,4M</span></div>
+      <div class="ksub">CTR geral 4,49%</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sh-row"><span class="sh-title">Canais de conversão</span><span class="sh-sub">Maio 2026</span></div>
+      <div class="ch-grid">
+        <div class="chc">
+          <div class="ch-l">Ligação ✓ válido</div>
+          <div class="ch-n" style="color:#7FC142">8.555</div>
+          <div class="ch-s">32,3% das conv.</div>
+        </div>
+        <div class="chc">
+          <div class="ch-l">Formulário ✓ válido</div>
+          <div class="ch-n" style="color:#7FC142">709</div>
+          <div class="ch-s">2,7% das conv.</div>
+        </div>
+        <div class="chc" style="opacity:.55">
+          <div class="ch-l">WhatsApp ✗ clique</div>
+          <div class="ch-n" style="color:#E8612A">17.048</div>
+          <div class="ch-s">desconsiderado</div>
+        </div>
+      </div>
+      <div class="card warn">
+        <div class="card-label or">⚠ Atenção — qualidade do sinal</div>
+        <div class="card-body">O WhatsApp representa <strong>64,4% das conversões totais</strong>. Em marcas onde esse canal funciona como formulário real, o resultado é válido. A recomendação é manter <strong>ligação e formulário com peso relevante na meta de campanha</strong> para equilibrar o sinal do PMax — garantindo que o algoritmo distribua o orçamento entre diferentes perfis de audiência, não apenas usuários com alta propensão a interações digitais.</div>
+      </div>
+    </div>
+    <div>
+      <div class="sh-row"><span class="sh-title">Tipo de campanha</span><span class="sh-sub">Distribuição de conversões</span></div>
+      <div class="chart-wrap"><canvas id="chartTipo"></canvas></div>
+      <div class="leg-row" style="margin-top:.85rem">
+        <span class="li"><span class="ld2" style="background:#E8612A"></span>Performance Max (59,3%)</span>
+        <span class="li"><span class="ld2" style="background:#F0EDE8"></span>Pesquisa (30,9%)</span>
+        <span class="li"><span class="ld2" style="background:#A0785A"></span>Display/DGen (2,8%)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sh-row"><span class="sh-title">Top 10 contas por volume</span><span class="sh-sub">Conversões totais · Maio 2026</span></div>
+  <div class="leg-row">
+    <span class="li"><span class="ld2" style="background:#7FC142"></span>Eficiente (até R$ 9,99)</span>
+    <span class="li"><span class="ld2" style="background:#E8612A"></span>Atenção (R$ 10,00+)</span>
+  </div>
+  <div class="tw"><table class="mt" id="top10-table"></table></div>
+
+  <div class="divider"></div>
+  <div class="cr">
+    <div>
+      <div class="sh-row"><span class="sh-title">Top cidades</span><span class="sh-sub">Por volume</span></div>
+      <div id="city-bars"></div>
+    </div>
+    <div>
+      <div class="sh-row"><span class="sh-title">Evolução custo/conv</span><span class="sh-sub">Ao longo de maio</span></div>
+      <div class="chart-wrap tall"><canvas id="chartEvolucao"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 2: POR REGIÃO -->
+<div class="sec" id="s1" data-title="02 — Análise por Região">
+  <div class="sh-row"><span class="sh-title">Métricas por região</span><span class="sh-sub">Regiões · Maio 2026</span></div>
+  <div class="leg-row">
+    <span class="li"><span class="ld2" style="background:#7FC142"></span>Custo/conv eficiente (até R$ 7,99)</span>
+    <span class="li"><span class="ld2" style="background:#E8612A"></span>Custo/conv em atenção (R$ 8,00+)</span>
+  </div>
+  <div class="tw" style="margin-bottom:2rem"><table class="mt" id="reg-table"></table></div>
+
+  <div class="cr">
+    <div>
+      <div class="sh-row"><span class="sh-title">Custo/conv por região</span></div>
+      <div class="chart-wrap"><canvas id="chartRegioes"></canvas></div>
+    </div>
+    <div>
+      <div class="sh-row"><span class="sh-title">Tendência: últimos 3 períodos</span><span class="sh-sub">Conversões totais</span></div>
+      <div class="chart-wrap"><canvas id="chartTendReg"></canvas></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sh-row"><span class="sh-title">Observações por região</span></div>
+  <div id="reg-cards" class="three-col"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 3: POR MARCA -->
+<div class="sec" id="s2" data-title="03 — Análise por Marca · Maio 2026">
+  <div class="sh-row"><span class="sh-title">Análise por marca</span><span class="sh-sub">Maio 2026</span></div>
+  <div class="sum-grid" id="marca-sum"></div>
+  <div class="divider"></div>
+  <div class="brnav" id="brand-nav"></div>
+  <div id="brand-panels"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 4: CANAIS VÁLIDOS -->
+<div class="sec" id="s3" data-title="04 — Canais Válidos · Ligação e Formulário">
+  <div class="sh-row"><span class="sh-title">Conversões válidas por marca</span><span class="sh-sub">Ligação + Formulário apenas · Maio 2026</span></div>
+  <div class="card warn" style="margin-bottom:1.5rem">
+    <div class="card-label or">Base de análise: canais rastreáveis</div>
+    <div class="card-body">Dos 26.492 conversões totais declaradas em maio, <strong>9.264 são ligação ou formulário</strong> (35%). Para marcas como Jeep e RAM, o canal WhatsApp funciona como formulário de captação — válido como lead. Para as demais marcas, o WhatsApp é tratado como clique e desconsiderado na análise de qualidade abaixo.</div>
+  </div>
+  <div class="tw" style="margin-bottom:2rem"><table class="mt" id="canal-table"></table></div>
+
+  <div class="cr">
+    <div>
+      <div class="sh-row"><span class="sh-title">Ligação por marca</span></div>
+      <div class="chart-wrap tall"><canvas id="chartLig"></canvas></div>
+    </div>
+    <div>
+      <div class="sh-row"><span class="sh-title">% WhatsApp vs canais válidos</span></div>
+      <div class="chart-wrap tall"><canvas id="chartWA"></canvas></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sh-row"><span class="sh-title">Praças em alerta · Custo/conv elevado</span></div>
+  <div class="tw"><table class="mt" id="praca-table"></table></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 5: INSIGHTS -->
+<div class="sec" id="s4" data-title="05 — Insights &amp; Plano de Ação">
+  <div class="two-col" style="align-items:start">
+    <div>
+      <div class="sey">Melhores resultados</div>
+      <div class="sh-title" style="margin-bottom:1.25rem">O que performou bem</div>
+      <div class="ilist" id="good-list"></div>
+    </div>
+    <div>
+      <div class="sey">Pontos de atenção</div>
+      <div class="sh-title" style="margin-bottom:1.25rem">O que precisa de correção</div>
+      <div class="ilist" id="bad-list"></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="two-col" style="align-items:start">
+    <div>
+      <div class="sey">Plano de ação</div>
+      <div class="sh-title" style="margin-bottom:1.25rem">Próximos passos</div>
+      <div class="alist" id="action-list"></div>
+    </div>
+    <div>
+      <div class="sey">Alerta sistêmico</div>
+      <div class="sh-title" style="margin-bottom:1.25rem">Anápolis como praça crítica</div>
+      <div class="card warn" style="margin-bottom:1rem">
+        <div class="card-label or">Padrão recorrente identificado</div>
+        <div class="card-body">Anápolis aparece com custo/conv elevado em quatro marcas diferentes: <strong>Hyundai R$ 24,67</strong>, <strong>RAM R$ 22,92</strong>, <strong>Toyota R$ 14,91</strong> e <strong>Jeep/Saga R$ 9,55</strong>. O padrão recorrente em marcas distintas sugere uma característica do leilão local — possível sobreposição de contas competindo entre si ou perfil de audiência com menor intenção de compra. Recomendo levantamento consolidado de todas as campanhas ativas para Anápolis antes de qualquer ajuste de orçamento.</div>
+      </div>
+      <div class="card warn">
+        <div class="card-label or">WhatsApp como canal predominante</div>
+        <div class="card-body">Em toda a conta, 64,4% das conversões passam pelo WhatsApp. Para marcas onde esse canal representa um formulário real, o desempenho é válido. A recomendação é monitorar a qualidade do sinal dentro do PMax: quando o volume de WhatsApp é muito superior ao de ligação, o algoritmo pode priorizar usuários com propensão a interagir digitalmente. Manter <strong>ligação e formulário com peso relevante na meta</strong> garante que o PMax equilibre os sinais e mantenha a qualidade dos leads.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /d -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────────────────────
+var LIMIT = 10.00;
+var ORANGE = '#E8612A';
+var GREEN  = '#7FC142';
+var WHITE  = '#F0EDE8';
+var GREY   = '#555';
+var COLS   = ['#E8612A','#F0EDE8','#A0785A','#7FC142','#5B5BD6','#40C8D0','#A080F0'];
+Chart.defaults.color = '#555';
+Chart.defaults.font.family = 'Helvetica,Arial,sans-serif';
+Chart.defaults.font.size = 11;
+
+function clr(v){ return v < LIMIT ? GREEN : ORANGE; }
+function clrR(v){ return v < 8 ? GREEN : ORANGE; }
+function badge(cpa,thresh){
+  thresh = thresh||LIMIT;
+  var s = cpa<thresh?'efic':'aten', l = s==='efic'?'Eficiente':'Atenção';
+  return '<span class="badge '+s+'"><span class="bd"></span>R$ '+fmtN(cpa)+' · '+l+'</span>';
+}
+function badgeC(cpa){ return cpa<6?'<span class="badge efic"><span class="bd"></span>R$ '+fmtN(cpa)+'</span>':'<span class="badge '+(cpa<10?'aten':'crit')+'"><span class="bd"></span>R$ '+fmtN(cpa)+'</span>'; }
+function fmtN(n){ return n.toFixed(2).replace('.',','); }
+function fmtK(n){ return n>=1000?'R$ '+(n/1000).toFixed(1)+'K':'R$ '+n.toFixed(0); }
+
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+var TOP10 = [
+  {n:'VW DF',           r:'Volkswagen', conv:2221.94, cc:6.47},
+  {n:'VW T-7',          r:'Volkswagen', conv:1519.08, cc:3.23},
+  {n:'SAGA FIAT DF',    r:'Fiat',       conv:1411.91, cc:11.99},
+  {n:'Toyota DF',       r:'Toyota',     conv:1346.43, cc:6.85},
+  {n:'HMB Hyundai GYN', r:'Hyundai',    conv:1266.26, cc:7.48},
+  {n:'VW UDI',          r:'Volkswagen', conv:1174.97, cc:3.26},
+  {n:'Saga Triumph',    r:'Triumph',    conv:1134.67, cc:0.95},
+  {n:'JLR Cuiabá',      r:'Jaguar',     conv:1074.32, cc:3.62},
+  {n:'Chevrolet GYN',   r:'Chevrolet',  conv:1066.99, cc:8.03},
+  {n:'Chevrolet APG',   r:'Chevrolet',  conv:977.15,  cc:5.87},
+];
+var CITIES = [
+  {n:'Goiânia',           conv:7906, cc:11.75},
+  {n:'Brasília',          conv:5325, cc:8.52},
+  {n:'Cuiabá',            conv:1518, cc:11.11},
+  {n:'Ap. de Goiânia',    conv:1452, cc:5.66},
+  {n:'Uberlândia',        conv:1434, cc:8.23},
+  {n:'Anápolis',          conv:1219, cc:13.63},
+];
+var REGIONS = [
+  {n:'Goiás',         inv:47929, conv:12532, cc:3.98, lig:2709, form:321, wapp:9502,  trend:[23014,27287,24742]},
+  {n:'Dist. Federal', inv:58309, conv:13989, cc:4.17, lig:2524, form:211, wapp:11254, trend:[13164,12836,13664]},
+  {n:'Mato Grosso',   inv:8124,  conv:1449,  cc:6.68, lig:349,  form:61,  wapp:1039,  trend:[3256,2851,3017]},
+  {n:'Uberlândia',    inv:5589,  conv:1099,  cc:4.92, lig:594,  form:9,   wapp:496,   trend:[2191,2741,2876]},
+  {n:'Porto Velho',   inv:7643,  conv:889,   cc:8.60, lig:329,  form:25,  wapp:535,   trend:[972,1003,889]},
+];
+var REG_OBS = [
+  {n:'Goiás',         cls:'good', tag:'gr', label:'Destaque positivo', text:'Melhor custo/conv entre todas as regiões (R$ 3,98). A pesquisa concentra mais conversões que o PMax — mais leads de intenção ativa. Formulário com ~321 conversões, o melhor da carteira. Anápolis com R$ 13,76/conv vs Rio Verde R$ 2,83 — mesma escala, custo cinco vezes maior. Oportunidade de redistribuição de budget dentro da própria região.'},
+  {n:'Dist. Federal', cls:'good', tag:'gr', label:'Maior crescimento',  text:'Crescimento de +43,5% em conversões com custo caindo -11,4% vs. período anterior. Brasília concentra 82,6% do total (R$ 4,18/conv). Formosa (R$ 1,33) e Planaltina (R$ 0,77) com custo muito baixo — recomendo verificar rastreamento dessas praças. Ponto de atenção: Localiza disputando espaço no leilão com VW DF.'},
+  {n:'Mato Grosso',   cls:'',     tag:'or', label:'Ponto de atenção',   text:'Custo/conv de R$ 6,68 — maior entre as regiões fora do DF. Cuiabá e Várzea Grande concentram o investimento com desempenho abaixo da média. Display completamente inativo — canal de remarketing sem qualquer atividade. Das 1.449 conversões, apenas 410 são canais válidos (L+F) — 28,3%. Oportunidade clara de ativação de remarketing para reduzir custo por lead.'},
+  {n:'Uberlândia',    cls:'good', tag:'gr', label:'Tendência positiva', text:'Tendência trimestral consistente: 2.191 → 2.741 → 2.876. Custo/conv de R$ 4,92 — segundo melhor entre as regiões. Formulário com apenas 9 conversões — canal com espaço de crescimento. VW UDI compete contra o site vw.com.br no leilão — recomendo revisão de negative keywords para evitar canibalização.'},
+  {n:'Porto Velho',   cls:'',     tag:'or', label:'Custo acima da média', text:'Três marcas ativas na praça: VW PVH (R$ 6,20/conv), HMB Porto Velho (R$ 8,88/conv) e Renault Porto Velho (R$ 13,06/conv). Custo consolidado de R$ 8,60/conv — acima da média da conta (R$ 6,63). Renault PVH é o ponto de maior atenção: R$ 13,06 com tendência de queda trimestral. VW PVH é a referência mais eficiente da região com R$ 6,20 e 402 conversões. Oportunidade de rebalancear orçamento em favor da conta VW, que entrega custo mais competitivo.'},
+];
+var BRANDS = [
+  {label:'Volkswagen',  inv:25601, conv:5318, cc:4.81, lig:2519, form:73,  wapp:2725, taxa:'5,37%', cpm:13.19, trend:[4961,5707,5828], alert:null,
+   contas:[{n:'VW T-7',   cc:3.23,conv:'1.519'},{n:'VW UDI', cc:3.26,conv:'1.175'},{n:'VW PVH', cc:6.20,conv:'402'},{n:'VW DF',cc:6.47,conv:'2.222'}],
+   insight:'Maior volume (5.318 conv), menor CPM (R$ 13,19) e única marca com tendência trimestral positiva. Ligação com 2.519 é o maior volume entre as marcas. VW T-7 e UDI são as contas mais eficientes do portfólio. Brasília e Uberlândia com custos competitivos.',
+   acao:'Manter a estratégia atual. Explorar escala de formulário — há tráfego suficiente. VW UDI: resolver canibalização com vw.com.br via negative keywords.'},
+  {label:'Toyota',      inv:23268, conv:3227, cc:7.21, lig:1921, form:150, wapp:1156, taxa:'7,40%', cpm:53.07, trend:[3885,3667,3308], alert:null,
+   contas:[{n:'Toyota Buriti',     cc:5.96,conv:'479'},{n:'Toyota DF',cc:6.85,conv:'1.346'},{n:'Toyota T7',cc:7.30,conv:'829'},{n:'Toyota Anápolis',cc:7.53,conv:'406'},{n:'Toyota Goianésia',cc:12.47,conv:'167'}],
+   insight:'Maior taxa de conversão (7,40%) e melhor equilíbrio ligação (1.921) e formulário (150). CPM R$ 53,07 — leilão competitivo, mas taxa de conversão sustenta. Tendência trimestral em queda: 3.885 → 3.308 (−14,9%).',
+   acao:'Revisar Toyota Goianésia (R$ 12,47) e Anápolis (R$ 14,91/conv por cidade). Manter investimento proporcional em Buriti — melhor eficiência da marca.'},
+  {label:'Chevrolet',   inv:17999, conv:2668, cc:6.75, lig:1015, form:22,  wapp:1631, taxa:'5,95%', cpm:49.79, trend:[3042,2498,2357], alert:null,
+   contas:[{n:'Chevrolet APG',     cc:5.87,conv:'977'},{n:'Chevrolet M. Sutil',cc:4.86,conv:'320'},{n:'Chevrolet GYN',cc:8.03,conv:'1.067'},{n:'Chevrolet VG',cc:8.13,conv:'135'}],
+   insight:'CPM de R$ 49,79 é alto. Tendência trimestral negativa: 3.042 → 2.357 (−22,5%). Formulário com apenas 22 conversões. Aparecida de Goiânia (R$ 5,87) é 37% mais eficiente que Goiânia (R$ 8,03) com volume comparável.',
+   acao:'Revisar alocação entre Goiânia e Aparecida de Goiânia — priorizar a praça mais eficiente. Investigar causa da queda trimestral. Miguel Sutil Cuiabá (R$ 4,86) merece mais budget.'},
+  {label:'Hyundai',     inv:24290, conv:2508, cc:9.69, lig:1070, form:92,  wapp:1346, taxa:'1,43%', cpm:27.15, trend:[3126,3119,2412], alert:'Taxa de conversão de 1,43% com 39.215 cliques: o problema não é falta de tráfego. Goiânia com R$ 18,87/conv e Anápolis com R$ 24,67/conv estão fora de qualquer parâmetro aceitável para a vertical automotiva. São Luís aparece nas cidades — provavelmente da conta HMB Anápolis com segmentação geográfica ampla.',
+   contas:[{n:'HMB Várzea Grande', cc:5.13,conv:'140'},{n:'HMB Pantanal',cc:7.04,conv:'207'},{n:'HMB Goiânia',cc:7.48,conv:'1.266'},{n:'HMB Porto Velho',cc:8.88,conv:'289'},{n:'HMB Anápolis',cc:16.63,conv:'606'}],
+   insight:'Maior custo/conv da carteira (R$ 9,69) e menor taxa de conversão (1,43%). O problema está no pós-clique — landing page, proposta ou tracking. Tendência: 3.126 → 2.412 (−22,7%).',
+   acao:'Auditoria urgente de landing page e rastreamento em Goiânia e Anápolis. Revisar segmentação geográfica da HMB Anápolis — São Luís não deve estar na área de atuação. Aumentar participação relativa da conta HMB Várzea Grande (R$ 5,13).'},
+  {label:'Jeep',        inv:12193, conv:2258, cc:5.40, lig:334,  form:1924, wapp:0,    taxa:'4,69%', cpm:31.64, trend:[2984,1993,2530], alert:null,
+   contas:[{n:'SAGA MG Sudeste',   cc:3.28,conv:'375'},{n:'SAGA Anápolis',cc:5.44,conv:'393'},{n:'SAGA BR153',cc:5.73,conv:'792'},{n:'SAGA T9',cc:6.14,conv:'698'}],
+   insight:'R$ 5,40/conv com 2.258 conversões. SAGA MG Sudeste (Uberlândia) é a conta mais eficiente da marca com R$ 3,28/conv — 43% abaixo da média. Canal de formulário via WhatsApp representa a maior parte das conversões, sendo uma estratégia de captação válida para o segmento. Tendência trimestral com recuperação: 2.984 → 1.993 → 2.530.',
+   acao:'SAGA MG Sudeste como modelo de referência para estrutura de campanha. Oportunidade de escala nas praças mais eficientes: BR153 e T9. Investigar Anápolis — custo consistentemente acima da média da marca.'},
+  {label:'RAM',         inv:6851,  conv:1523, cc:4.50, lig:100,  form:1423, wapp:0,    taxa:'1,03%', cpm:18.50, trend:[1477,755,1616], alert:null,
+   contas:[{n:'Saga Ram BR153',    cc:3.21,conv:'798'},{n:'Saga Ram House',cc:4.77,conv:'551'},{n:'Saga Ram Anápolis',cc:9.55,conv:'174'}],
+   insight:'R$ 4,50/conv com 1.523 conversões. Saga Ram BR153 é a conta de maior eficiência da marca com R$ 3,21/conv. A captação via formulário WhatsApp é a estratégia principal da marca nesta carteira. Tendência com recuperação: 1.477 → 755 → 1.616. Anápolis com R$ 9,55/conv merece atenção.',
+   acao:'Saga Ram Anápolis com R$ 9,55: revisar estrutura de campanha e orçamento antes de escalar. Campo Grande (R$ 3,14) e Brasília (R$ 3,61) como praças com potencial de expansão. Aumentar participação relativa de BR153 — melhor custo/conv da marca.'},
+  {label:'Renault',     inv:5158,  conv:444,  cc:11.63,lig:34,   form:17,  wapp:393,  taxa:'1,04%', cpm:17.77, trend:[526,470,427], alert:'Pior custo/conv entre as marcas (R$ 11,63) com tendência de queda constante no trimestre: 526 → 427 (−18,9%). Ligação com apenas 34 e formulário com 17 em um mês inteiro.',
+   contas:[{n:'Renault Cuiabá',    cc:7.22,conv:'143'},{n:'Renault Porto Velho',cc:13.06,conv:'198'},{n:'Renault Várzea Grande',cc:15.01,conv:'103'}],
+   insight:'Nenhuma praça dentro de parâmetros competitivos. Várzea Grande com R$ 18,07/conv e CPC R$ 0,48 é caso claro de problema pós-clique. 9.230 cliques no mês — tráfego existe, conversão não.',
+   acao:'Auditoria completa de landing page e assets de conversão (formulários no site, rastreamento de ligação). Renault Cuiabá (R$ 7,22) como único ponto de apoio. Sem correção estrutural, redução de budget enquanto realiza ajustes.'},
+];
+var PRACAS_ALERTA = [
+  {marca:'Hyundai',  cidade:'Anápolis',      cc:24.67, conv:'121,98', marca_cc:9.69},
+  {marca:'RAM',      cidade:'Anápolis',      cc:22.92, conv:'137,48', marca_cc:4.50},
+  {marca:'Hyundai',  cidade:'Goiânia',       cc:18.87, conv:'1.152',  marca_cc:9.69},
+  {marca:'Renault',  cidade:'Várzea Grande', cc:18.07, conv:'60',     marca_cc:11.63},
+  {marca:'Toyota',   cidade:'Anápolis',      cc:14.91, conv:'211,4',  marca_cc:7.21},
+  {marca:'Chevrolet',cidade:'Goiânia',       cc:12.62, conv:'1.483',  marca_cc:6.75},
+];
+var GOOD = [
+  {t:'Volkswagen — eficiência e escala',   d:'Maior volume (5.318 conv), menor CPM (R$ 13,19), tendência trimestral positiva (+17,4%). VW T-7 (R$ 3,23) e VW UDI (R$ 3,26) são as contas mais eficientes do portfólio.'},
+  {t:'Distrito Federal — crescimento',     d:'+43,5% em conversões com custo -11,4%. Segunda maior ligação (2.524) e segundo maior formulário (211) entre as regiões. Evolução consistente.'},
+  {t:'Uberlândia — trajetória positiva',   d:'Tendência trimestral consistente: 2.191 → 2.876. R$ 4,92/conv — segundo melhor entre as regiões. Crescimento sustentado sem aumento proporcional de custo.'},
+  {t:'Toyota — qualidade dos leads',       d:'Maior taxa de conversão (7,40%), melhor equilíbrio entre ligação (1.921) e formulário (150). Único caso com formulário expressivo na carteira.'},
+  {t:'SAGA MG Sudeste (Jeep/UDI)',         d:'R$ 3,28/conv — 43% abaixo da média da marca Jeep. Modelo de referência estrutural para as demais contas da marca.'},
+];
+var BAD = [
+  {t:'Hyundai — custo e taxa de conversão',d:'R$ 9,69/conv, taxa 1,43% com 39K cliques. Anápolis R$ 24,67 e Goiânia R$ 18,87. Queda trimestral de 22,7%. Problema no pós-clique.'},
+  {t:'Renault — queda sem reversão',       d:'R$ 11,63/conv. Queda constante: 526 → 427 (−18,9%). Apenas 51 conversões válidas (L+F) em um mês inteiro com 9.230 cliques.'},
+  {t:'Mato Grosso — custo elevado',        d:'R$ 6,68/conv — maior entre as regiões. Display completamente inativo sem justificativa. Apenas 28% das conversões em canais válidos (L+F). Oportunidade de ativação de remarketing para melhorar eficiência.'},
+  {t:'Anápolis — praça recorrente',        d:'Custo crítico em 4 marcas: Hyundai R$ 24,67, RAM R$ 22,92, Toyota R$ 14,91, Jeep R$ 9,55. Padrão sistêmico — provável sobreposição de contas no leilão local.'},
+  {t:'Porto Velho — custo acima da média', d:'R$ 8,60/conv consolidado — acima da média da conta. Renault PVH com R$ 13,06 e tendência de queda é o ponto mais crítico. VW PVH (R$ 6,20) sustenta a região. Oportunidade de rebalancear orçamento em favor das contas mais eficientes.'},
+  {t:'Anápolis — praça sistêmica',         d:'Custo crítico em 4 marcas: Hyundai R$ 24,67, RAM R$ 22,92, Toyota R$ 14,91, Jeep R$ 9,55. Provável sobreposição de contas no leilão.'},
+];
+var ACTIONS = [
+  {t:'Auditoria de landing page — Hyundai e Renault',   d:'Taxa de conversão de 1,43% com 39K cliques (Hyundai) e padrão semelhante em Renault indicam oportunidade de melhoria no pós-clique. Verificar velocidade de carregamento mobile, formulários e número de telefone rastreado.'},
+  {t:'Consolidar análise de Anápolis',                  d:'Levantar todas as contas ativas para Anápolis e analisar o leilão de forma consolidada. Padrão de custo elevado em 4 marcas sugere sobreposição no leilão local. Definir estratégia de praça antes de alocar mais budget.'},
+  {t:'Rebalancear Goiânia vs Aparecida de Goiânia',     d:'Para Chevrolet: Aparecida tem CPC 22% menor e volume comparável a Goiânia. Testar realocação gradual de 20% do budget de Goiânia para Aparecida nos próximos 30 dias.'},
+  {t:'Ativar remarketing em Mato Grosso',               d:'Display/DGen completamente inativo em MT. O remarketing é o canal de menor custo para reengajar usuários que já visitaram os sites — ativação deve melhorar eficiência da região.'},
+  {t:'Investigar rastreamento — Saga Triumph',          d:'CPC de R$ 0,14 e R$ 0,95/conv com 1.134 conversões no mês são números fora do padrão para o segmento premium. Recomendo verificar quais eventos estão sendo registrados como conversão para garantir integridade dos dados.'},
+  {t:'Escalar praças eficientes por marca',             d:'VW T-7 (R$ 3,23), VW UDI (R$ 3,26), Ram BR153 (R$ 3,21) e SAGA MG Sudeste (R$ 3,28) estão muito abaixo da média da conta. Essas praças têm espaço para receber mais investimento sem comprometer eficiência.'},
+];
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+// TOP 10 TABLE
+(function(){
+  var t = document.getElementById('top10-table');
+  var html = '<thead><tr><th>Conta</th><th>Regional</th><th>Conversões</th><th>Custo/conv</th></tr></thead><tbody>';
+  var warnMsg = '<span style="font-size:10px;color:#E8612A;margin-left:.3rem">⚠ revisar rastreamento</span>';
+  for(var i=0;i<TOP10.length;i++){
+    var r=TOP10[i];
+    var warn = (r.cc<1.0) ? warnMsg : '';
+    html+='<tr><td><div class="cell-name">'+(i+1)+'. '+r.n+warn+'</div></td><td style="text-align:left;color:#555">'+r.r+'</td><td>'+r.conv.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0})+'</td><td>'+badge(r.cc)+'</td></tr>';
+  }
+  html+='</tbody>';
+  t.innerHTML=html;
+})();
+
+// CITY BARS
+(function(){
+  var mx=CITIES[0].conv, el=document.getElementById('city-bars');
+  for(var i=0;i<CITIES.length;i++){
+    var c=CITIES[i],w=Math.round(c.conv/mx*100);
+    el.innerHTML+='<div class="bar-row"><div class="bar-meta"><span><span class="bar-name">0'+(i+1)+'&nbsp;&nbsp;</span><span style="font-size:12px;font-weight:500;color:#F0EDE8">'+c.n+'</span></span><span style="display:flex;gap:.5rem;align-items:center"><span style="font-size:13px;font-weight:600;color:#F0EDE8">'+c.conv.toLocaleString('pt-BR')+'</span>'+badgeC(c.cc)+'</span></div><div class="bar-bg"><div class="bar-fill" style="width:'+w+'%;background:'+clr(c.cc)+'"></div></div></div>';
+  }
+})();
+
+// REGION TABLE
+(function(){
+  var t=document.getElementById('reg-table');
+  var html='<thead><tr><th>Região</th><th>Investimento</th><th>Conversões</th><th>Ligação</th><th>Formulário</th><th>Custo/conv</th></tr></thead><tbody>';
+  for(var i=0;i<REGIONS.length;i++){
+    var r=REGIONS[i];
+    html+='<tr><td><div class="cell-name">'+r.n+'</div></td><td>'+fmtK(r.inv)+'</td><td>'+r.conv.toLocaleString('pt-BR')+'</td><td style="color:#7FC142">'+r.lig.toLocaleString('pt-BR')+'</td><td style="color:#7FC142">'+r.form+'</td><td>'+badge(r.cc,8)+'</td></tr>';
+  }
+  html+='</tbody>';
+  t.innerHTML=html;
+})();
+
+// REGION CARDS
+(function(){
+  var el=document.getElementById('reg-cards');
+  for(var i=0;i<REG_OBS.length;i++){
+    var r=REG_OBS[i];
+    el.innerHTML+='<div class="card '+r.cls+'"><div class="card-label '+r.tag+'">'+r.n+' — '+r.label+'</div><div class="card-body">'+r.text+'</div></div>';
+  }
+})();
+
+// MARCA SUMMARY GRID
+(function(){
+  var el=document.getElementById('marca-sum');
+  for(var i=0;i<BRANDS.length;i++){
+    var b=BRANDS[i];
+    var c=b.cc>=10?'#E8612A':(b.cc>=7?'#F0A060':'#7FC142');
+    el.innerHTML+='<div class="sgc"><div class="sg-lbl">'+b.label+'</div><div class="sg-val" style="color:'+c+'">R$ '+fmtN(b.cc)+'</div><div class="sg-sub">'+Math.round(b.conv).toLocaleString('pt-BR')+' conv.</div></div>';
+  }
+})();
+
+// BRAND PANELS
+(function(){
+  var nav=document.getElementById('brand-nav'), pans=document.getElementById('brand-panels');
+  var warnSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8612A" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+  for(var i=0;i<BRANDS.length;i++){
+    var b=BRANDS[i];
+    nav.innerHTML+='<button class="bn'+(i===0?' active':'')+'" onclick="selBrand('+i+')">'+b.label+'</button>';
+    var alertH=b.alert?'<div class="alert-banner">'+warnSvg+'<div><div class="alert-title">Atenção — qualidade dos dados</div><div class="alert-body">'+b.alert+'</div></div></div>':'';
+    var rlHtml='';
+    for(var j=0;j<b.contas.length;j++){
+      var ct=b.contas[j];
+      rlHtml+='<div class="rlr"><span class="rlc">'+ct.n+'</span><span style="font-size:11px;color:#555;margin:0 auto 0 .5rem">'+ct.conv+' conv.</span><span style="font-size:12px;font-weight:600;color:'+clr(ct.cc)+'">R$ '+fmtN(ct.cc)+'</span></div>';
+    }
+    var trendStr=b.trend.join(' → ');
+    var trendColor=b.trend[2]>b.trend[0]?GREEN:ORANGE;
+    pans.innerHTML+='<div class="bpanel'+(i===0?' active':'')+'" id="bp-'+i+'" data-brand="'+b.label+'">'
+      +'<div>'+alertH
+      +'<div class="bkpis">'
+      +'<div class="bkc"><div class="bkl">Investimento</div><div style="display:flex;align-items:baseline;gap:4px;margin-top:.2rem"><span style="font-size:13px;font-weight:600;color:#F0EDE8">R$</span><span class="bkv" style="color:#F0EDE8">'+fmtK(b.inv).replace('R$ ','')+'</span></div></div>'
+      +'<div class="bkc"><div class="bkl">Custo/conv'+(b.alert?' ⚠':'')+'</div><div class="bkv" style="color:'+(b.cc>=10?ORANGE:(b.cc>=7?'#F0A060':GREEN))+';margin-top:.2rem">R$ '+fmtN(b.cc)+'</div></div>'
+      +'<div class="bkc"><div class="bkl">Taxa de conv.</div><div class="bkv" style="color:#F0EDE8;margin-top:.2rem">'+b.taxa+'</div></div>'
+      +'</div>'
+      +'<div class="rlist"><div class="rlt">Por conta</div>'+rlHtml+'</div>'
+      +'<div style="margin-top:1rem;background:#0F0F0F;border:.5px solid rgba(255,255,255,.08);border-radius:10px;padding:1rem"><div style="font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#555;margin-bottom:.5rem">Tendência trimestral (conv.)</div><div style="font-size:14px;font-weight:600;color:'+trendColor+'">'+trendStr+'</div></div>'
+      +'</div>'
+      +'<div style="display:flex;flex-direction:column;gap:1rem">'
+      +'<div class="card'+(b.alert?' warn':'')+'"><div class="card-label '+(b.alert?'or':'te')+'">Análise</div><div class="card-body">'+b.insight+'</div></div>'
+      +'<div class="card"><div class="card-label gr">Ação recomendada</div><div class="card-body">'+b.acao+'</div></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.07);border-radius:8px;overflow:hidden">'
+      +'<div style="background:#0F0F0F;padding:.9rem 1rem"><div class="bkl">Ligação</div><div style="font-size:20px;font-weight:700;color:#7FC142">'+b.lig.toLocaleString('pt-BR')+'</div></div>'
+      +'<div style="background:#0F0F0F;padding:.9rem 1rem"><div class="bkl">Formulário</div><div style="font-size:20px;font-weight:700;color:#7FC142">'+b.form.toLocaleString('pt-BR')+'</div></div>'
+      +'</div>'
+      +'</div>'
+      +'</div>';
+  }
+})();
+
+// CANAL TABLE
+(function(){
+  var t=document.getElementById('canal-table');
+  var html='<thead><tr><th>Marca</th><th>Ligação</th><th>Formulário</th><th>L+F Total</th><th>WhatsApp</th><th>% WA</th><th>Conv. totais</th><th>Custo/conv</th></tr></thead><tbody>';
+  var totL=0,totF=0,totW=0,totC=0;
+  for(var i=0;i<BRANDS.length;i++){
+    var b=BRANDS[i],lf=b.lig+b.form,pct=Math.round(b.wapp/(b.conv)*100);
+    totL+=b.lig;totF+=b.form;totW+=b.wapp;totC+=b.conv;
+    var wcolor=pct>80?'#E8612A':(pct>60?'#F0A060':'#7FC142');
+    html+='<tr><td><div class="cell-name">'+b.label+'</div></td><td>'+b.lig.toLocaleString('pt-BR')+'</td><td>'+b.form+'</td><td style="font-weight:600;color:#7FC142">'+lf.toLocaleString('pt-BR')+'</td><td style="color:#555">'+b.wapp.toLocaleString('pt-BR')+'</td><td style="color:'+wcolor+';font-weight:600">'+pct+'%</td><td>'+Math.round(b.conv).toLocaleString('pt-BR')+'</td><td>'+badge(b.cc)+'</td></tr>';
+  }
+  var lfTot=totL+totF,pctTot=Math.round(totW/totC*100);
+  html+='<tr class="total"><td>Total</td><td>'+Math.round(totL).toLocaleString('pt-BR')+'</td><td>'+Math.round(totF).toLocaleString('pt-BR')+'</td><td style="color:#7FC142">'+Math.round(lfTot).toLocaleString('pt-BR')+'</td><td style="color:#555">'+Math.round(totW).toLocaleString('pt-BR')+'</td><td style="color:#E8612A;font-weight:600">'+pctTot+'%</td><td>'+Math.round(totC).toLocaleString('pt-BR')+'</td><td><span style="font-size:13px;font-weight:600">R$ —</span></td></tr>';
+  html+='</tbody>';
+  t.innerHTML=html;
+})();
+
+// PRACAS TABLE
+(function(){
+  var t=document.getElementById('praca-table');
+  var html='<thead><tr><th>Marca</th><th>Cidade</th><th>Custo/conv cidade</th><th>Conversões</th><th>Custo/conv marca</th></tr></thead><tbody>';
+  for(var i=0;i<PRACAS_ALERTA.length;i++){
+    var p=PRACAS_ALERTA[i];
+    html+='<tr><td><div class="cell-name">'+p.marca+'</div></td><td>'+p.cidade+'</td><td><span class="badge crit"><span class="bd"></span>R$ '+fmtN(p.cc)+'</span></td><td>'+p.conv+'</td><td><span style="font-size:12px;color:#888">R$ '+fmtN(p.marca_cc)+'</span></td></tr>';
+  }
+  html+='</tbody>';
+  t.innerHTML=html;
+})();
+
+// GOOD / BAD / ACTION LISTS
+(function(){
+  var gEl=document.getElementById('good-list'),bEl=document.getElementById('bad-list'),aEl=document.getElementById('action-list');
+  for(var i=0;i<GOOD.length;i++) gEl.innerHTML+='<div class="ili"><span class="ilarr" style="color:#7FC142">→</span><span class="iltxt"><strong>'+GOOD[i].t+'</strong><br>'+GOOD[i].d+'</span></div>';
+  for(var i=0;i<BAD.length;i++)  bEl.innerHTML+='<div class="ili"><span class="ilarr">→</span><span class="iltxt"><strong>'+BAD[i].t+'</strong><br>'+BAD[i].d+'</span></div>';
+  for(var i=0;i<ACTIONS.length;i++) aEl.innerHTML+='<div class="ai"><div class="anum">'+(i+1)+'</div><div><div class="atit">'+ACTIONS[i].t+'</div><div class="adsc">'+ACTIONS[i].d+'</div></div></div>';
+})();
+
+// ─── CHARTS ───────────────────────────────────────────────────────────────────
+var gOpts = {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' '+c.raw}}}}};
+
+// Tipo de campanha (doughnut)
+new Chart(document.getElementById('chartTipo'),{
+  type:'doughnut',
+  data:{labels:['Performance Max','Pesquisa','Display/DGen'],datasets:[{data:[15709,8193,739],backgroundColor:[ORANGE,WHITE,'#A0785A'],borderWidth:0,hoverOffset:4}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.label+': '+c.raw.toLocaleString('pt-BR')+' conv.';}}}}}
+});
+
+// Evolução custo/conv
+new Chart(document.getElementById('chartEvolucao'),{
+  type:'line',
+  data:{
+    labels:['01','03','05','07','09','11','13','15','17','19','21','23','25','27','29','31'],
+    datasets:[{data:[5.47,5.75,5.96,6.17,6.49,6.53,7.33,7.51,8.28,7.92,7.64,7.46,6.93,6.59,6.36,5.96],borderColor:ORANGE,backgroundColor:'rgba(232,97,42,.08)',fill:true,tension:.4,pointRadius:2,pointHoverRadius:5,borderWidth:1.5}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return 'R$ '+c.raw.toFixed(2).replace('.',',')}}}},scales:{x:{ticks:{color:GREY,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:4,max:9,ticks:{color:GREY,font:{size:10},callback:function(v){return 'R$'+v}},grid:{color:'rgba(255,255,255,.06)'},border:{display:false}}}}
+});
+
+// Custo/conv por região
+new Chart(document.getElementById('chartRegioes'),{
+  type:'bar',
+  data:{labels:['Goiás','Dist. Fed.','MT','Uberlândia','Porto Velho'],datasets:[{data:[3.98,4.17,6.68,4.92,8.60],backgroundColor:[3.98,4.17,6.68,4.92,8.60].map(function(v){return clrR(v);}),borderRadius:4,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return 'R$ '+c.raw.toFixed(2).replace('.',',')}}}},scales:{x:{ticks:{color:GREY,font:{size:11}},grid:{display:false},border:{display:false}},y:{min:0,max:11,ticks:{color:GREY,font:{size:11},callback:function(v){return 'R$'+v}},grid:{color:'rgba(255,255,255,.06)'},border:{display:false},afterDraw:function(chart){var ctx=chart.ctx,xs=chart.scales.x,ys=chart.scales.y,py=ys.getPixelForValue(8);ctx.save();ctx.beginPath();ctx.setLineDash([4,3]);ctx.strokeStyle='rgba(232,97,42,.4)';ctx.lineWidth=1;ctx.moveTo(xs.left,py);ctx.lineTo(xs.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=ORANGE;ctx.font='10px Helvetica';ctx.fillText('Limite R$ 8,00',xs.right-76,py-4);ctx.restore();}}}}
+});
+
+// Tendência regional
+new Chart(document.getElementById('chartTendReg'),{
+  type:'bar',
+  data:{labels:['120–91d','90–61d','60–31d'],datasets:[
+    {label:'Goiás',data:[23014,27287,24742],backgroundColor:ORANGE+'99',borderRadius:3},
+    {label:'DF',data:[13164,12836,13664],backgroundColor:WHITE+'66',borderRadius:3},
+    {label:'MT',data:[3256,2851,3017],backgroundColor:'#5B5BD699',borderRadius:3},
+    {label:'UDI',data:[2191,2741,2876],backgroundColor:GREEN+'99',borderRadius:3},
+    {label:'PVH',data:[972,1003,889],backgroundColor:'#A080F099',borderRadius:3},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:GREY,font:{size:10},boxWidth:10,padding:12}}},scales:{x:{ticks:{color:GREY,font:{size:11}},grid:{display:false},border:{display:false}},y:{ticks:{color:GREY,font:{size:10}},grid:{color:'rgba(255,255,255,.06)'},border:{display:false}}}}
+});
+
+// Ligação por marca (horizontal bar)
+new Chart(document.getElementById('chartLig'),{
+  type:'bar',
+  data:{labels:BRANDS.map(function(b){return b.label}),datasets:[
+    {label:'Ligação',data:BRANDS.map(function(b){return b.lig}),backgroundColor:GREEN+'CC',borderRadius:4,borderSkipped:false},
+    {label:'Formulário',data:BRANDS.map(function(b){return b.form}),backgroundColor:'#40C8D0CC',borderRadius:4,borderSkipped:false},
+  ]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:GREY,font:{size:10},boxWidth:10}}},scales:{x:{ticks:{color:GREY,font:{size:10}},grid:{color:'rgba(255,255,255,.06)'},border:{display:false}},y:{ticks:{color:WHITE,font:{size:11}},grid:{display:false},border:{display:false}}}}
+});
+
+// % WhatsApp por marca
+new Chart(document.getElementById('chartWA'),{
+  type:'bar',
+  data:{labels:BRANDS.map(function(b){return b.label}),datasets:[{
+    label:'% WhatsApp',
+    data:BRANDS.map(function(b){return Math.round(b.wapp/b.conv*100)}),
+    backgroundColor:BRANDS.map(function(b){var p=b.wapp/b.conv*100;return p>80?ORANGE+'CC':(p>60?'#F0A060CC':GREEN+'CC');}),
+    borderRadius:4,borderSkipped:false
+  }]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'% WhatsApp'}}}},scales:{x:{min:0,max:100,ticks:{color:GREY,font:{size:10},callback:function(v){return v+'%'}},grid:{color:'rgba(255,255,255,.06)'},border:{display:false},afterDraw:function(chart){var ctx=chart.ctx,xs=chart.scales.x,ys=chart.scales.y,px=xs.getPixelForValue(50);ctx.save();ctx.beginPath();ctx.setLineDash([4,3]);ctx.strokeStyle='rgba(232,97,42,.4)';ctx.lineWidth=1;ctx.moveTo(px,ys.top);ctx.lineTo(px,ys.bottom);ctx.stroke();ctx.setLineDash([]);ctx.restore();}},y:{ticks:{color:WHITE,font:{size:11}},grid:{display:false},border:{display:false}}}}
+});
+
+// ─── INTERACTIONS ─────────────────────────────────────────────────────────────
+var activeTab=0;
+function goTab(i){
+  var tabs=document.querySelectorAll('.tb'),secs=document.querySelectorAll('.sec');
+  for(var j=0;j<tabs.length;j++){tabs[j].classList.toggle('active',j===i);secs[j].classList.toggle('active',j===i);}
+  activeTab=i;
+}
+function selBrand(i){
+  var bs=document.querySelectorAll('.bn'),bp=document.querySelectorAll('.bpanel');
+  for(var j=0;j<bs.length;j++){bs[j].classList.toggle('active',j===i);bp[j].classList.toggle('active',j===i);}
+}
+
+// ─── PDF EXPORT ───────────────────────────────────────────────────────────────
+function exportPDF(){
+  // Show all sections
+  var secs=document.querySelectorAll('.sec');
+  var prevActive=[];
+  for(var i=0;i<secs.length;i++){prevActive.push(secs[i].classList.contains('active'));secs[i].style.display='block';}
+  // Show all brand panels
+  var bps=document.querySelectorAll('.bpanel');
+  for(var i=0;i<bps.length;i++) bps[i].style.display='grid';
+  // Print
+  window.print();
+  // Restore after print dialog closes
+  setTimeout(function(){
+    for(var i=0;i<secs.length;i++) secs[i].style.display=prevActive[i]?'block':'';
+    for(var i=0;i<bps.length;i++) bps[i].style.display=i===0?'grid':'';
+  },500);
+}
+</script>
+</body>
+</html>
